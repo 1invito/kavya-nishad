@@ -1051,7 +1051,7 @@ footer span {
   }
 
   .celebrate {
-    padding-bottom: calc(7rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(4.25rem + env(safe-area-inset-bottom));
   }
 
   footer {
