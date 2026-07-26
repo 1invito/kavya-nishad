@@ -756,6 +756,10 @@ a {
   font-size: 0.72rem;
 }
 
+.countdown-status:empty {
+  display: none;
+}
+
 .event-details {
   display: grid;
   max-width: 66rem;

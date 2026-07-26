@@ -186,7 +186,7 @@
     hours.textContent = String(hourValue).padStart(2, "0");
     minutes.textContent = String(minuteValue).padStart(2, "0");
     seconds.textContent = String(secondValue).padStart(2, "0");
-    status.textContent = "Counting down to 12:00 PM in Kerala.";
+    status.textContent = "";
   }
 
   function initCountdown() {
