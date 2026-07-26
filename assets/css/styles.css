@@ -1050,6 +1050,11 @@ footer span {
     padding-bottom: 0;
   }
 
+  .site-header.is-scrolled {
+    background: rgba(244, 239, 231, 0.98);
+    backdrop-filter: none;
+  }
+
   .celebrate {
     padding-bottom: calc(4.25rem + env(safe-area-inset-bottom));
   }
