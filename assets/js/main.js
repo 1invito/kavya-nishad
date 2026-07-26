@@ -10,6 +10,9 @@
   const openButton = document.getElementById("openInvitation");
   const header = document.getElementById("siteHeader");
   const toast = document.getElementById("toast");
+  const music = document.getElementById("weddingMusic");
+  const musicControl = document.getElementById("musicControl");
+  const musicLabel = document.getElementById("musicLabel");
   let toastTimer = 0;
   let revealsStarted = false;
 
@@ -36,11 +39,62 @@
 
   function applyPersonalGreeting() {
     const greeting = document.getElementById("personalGreeting");
+    const personalNote = document.getElementById("personalNote");
+    const coverGuestLine = document.getElementById("coverGuestLine");
+    const coverGuestMessage = document.getElementById("coverGuestMessage");
     const guest = getGuestName();
-    if (!greeting || !guest) return;
+    if (!guest) return;
+
+    if (coverGuestLine) {
+      coverGuestLine.textContent = `Dear ${guest},`;
+    }
+    if (coverGuestMessage) {
+      coverGuestMessage.textContent = "Our story has been made brighter by the people we cherish. It would mean the world to us to begin forever with you beside us.";
+    }
+    if (!greeting || !personalNote) return;
+
     greeting.textContent = `Dear ${guest},`;
+    personalNote.textContent = "Your presence would make our celebration even more beautiful. Please join us for a day filled with love, laughter and blessings.";
     greeting.hidden = false;
+    personalNote.hidden = false;
     document.title = `${guest}, you’re invited — Kavya & Nishad`;
+  }
+
+  function updateMusicControl() {
+    if (!music || !musicControl || !musicLabel) return;
+    const playing = !music.paused;
+    musicControl.classList.toggle("is-playing", playing);
+    musicControl.setAttribute("aria-label", playing ? "Pause wedding music" : "Play wedding music");
+    musicLabel.textContent = playing ? "Music on" : "Music off";
+  }
+
+  async function playMusic() {
+    if (!music || !musicControl) return;
+    music.volume = 0.32;
+    musicControl.hidden = false;
+    try {
+      await music.play();
+      updateMusicControl();
+    } catch {
+      musicControl.hidden = true;
+    }
+  }
+
+  function initMusic() {
+    if (!music || !musicControl) return;
+    music.volume = 0.32;
+    music.addEventListener("play", updateMusicControl);
+    music.addEventListener("pause", updateMusicControl);
+    music.addEventListener("error", function () {
+      musicControl.hidden = true;
+    });
+    musicControl.addEventListener("click", async function () {
+      if (music.paused) {
+        await playMusic();
+      } else {
+        music.pause();
+      }
+    });
   }
 
   function getShareUrl() {
@@ -186,8 +240,30 @@
   }
 
   function initHeader() {
+    const links = Array.from(header?.querySelectorAll("nav a") || []);
+    const targets = links
+      .map((link) => {
+        const section = document.querySelector(link.getAttribute("href"));
+        return section ? { link, section } : null;
+      })
+      .filter(Boolean);
+
     function update() {
       header?.classList.toggle("is-scrolled", window.scrollY > 36);
+      const marker = window.scrollY + window.innerHeight * 0.48;
+      let active = targets[0];
+      targets.forEach((target) => {
+        if (target.section.offsetTop <= marker) active = target;
+      });
+      targets.forEach((target) => {
+        const isActive = target === active;
+        target.link.classList.toggle("is-active", isActive);
+        if (isActive) {
+          target.link.setAttribute("aria-current", "location");
+        } else {
+          target.link.removeAttribute("aria-current");
+        }
+      });
     }
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -196,6 +272,7 @@
   function openInvitation() {
     if (!cover || !openButton) return;
     openButton.disabled = true;
+    playMusic();
     cover.classList.add("is-opening");
     body.classList.remove("invitation-locked");
     window.requestAnimationFrame(initReveals);
@@ -219,6 +296,7 @@
   initCountdown();
   initSharing();
   initHeader();
+  initMusic();
   createPetals();
   initCover();
 })();

@@ -12,6 +12,12 @@ https://1invito.github.io/kavya-nishad/?to=Guest%20Name
 
 The page displays the greeting without providing a public link generator. Shared links preserve the guest name.
 
+## Music
+
+Add the wedding track as `music.mp3` in the repository root. It starts when the
+guest opens the invitation, loops softly, and can be paused from the header.
+If the file is absent or cannot load, the music control hides automatically.
+
 ## Features
 
 - Wedding countdown to 12:00 PM IST
