@@ -21,8 +21,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="./assets/images/opening-caricature.jpg" fetchpriority="high">
   <link rel="preload" as="image" href="./assets/images/hero.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="./assets/css/styles.css?v=20260726-premium-music">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=20260726-caricature-audio">
 
   <script>document.documentElement.classList.add("js");</script>
   <noscript>
@@ -40,6 +41,10 @@
 
   <section class="opening-cover" id="openingCover" aria-labelledby="coverTitle">
     <div class="cover-glow" aria-hidden="true"></div>
+    <div class="cover-art">
+      <img src="./assets/images/opening-caricature.jpg" width="690" height="1460"
+        alt="An illustrated portrait of Kavya and Nishad" fetchpriority="high">
+    </div>
     <div class="cover-frame">
       <p class="cover-kicker">Together with their families</p>
       <div class="cover-monogram" aria-hidden="true">
@@ -52,7 +57,7 @@
         <span id="coverGuestMessage">With hearts full of love, we invite you to be part of the day we begin forever.</span>
       </div>
       <button class="open-button" id="openInvitation" type="button">
-        <span>Open invitation</span>
+        <span>Step into our story</span>
         <i aria-hidden="true">→</i>
       </button>
     </div>
@@ -208,7 +213,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <audio id="weddingMusic" src="./music.mp3" preload="none" loop></audio>
-  <script src="./assets/js/main.js?v=20260726-premium-music"></script>
+  <audio id="weddingMusic" src="./music.mp3" preload="metadata" loop playsinline></audio>
+  <script src="./assets/js/main.js?v=20260726-caricature-audio"></script>
 </body>
 </html>
