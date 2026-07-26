@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kavya and Nishad//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20260915T120000-kavya-nishad@1invito.github.io
+DTSTAMP:20260726T000000Z
+DTSTART;TZID=Asia/Kolkata:20260915T120000
+DTEND;TZID=Asia/Kolkata:20260915T123000
+SUMMARY:Kavya & Nishad's Wedding
+DESCRIPTION:Join us to celebrate the wedding of Kavya and Nishad.
+LOCATION:Al Saj Arena\, Opposite Infosys\, Kulathur\, Thiruvananthapuram\, Kerala
+URL:https://1invito.github.io/kavya-nishad/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
