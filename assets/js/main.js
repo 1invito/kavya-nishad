@@ -16,6 +16,15 @@
   let toastTimer = 0;
   let revealsStarted = false;
 
+  function resetScrollPosition() {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    body.scrollTop = 0;
+  }
+
   function showToast(message) {
     if (!toast) return;
     window.clearTimeout(toastTimer);
@@ -272,6 +281,7 @@
   function openInvitation() {
     if (!cover || !openButton) return;
     openButton.disabled = true;
+    resetScrollPosition();
     playMusic();
     cover.classList.add("is-opening");
     body.classList.remove("invitation-locked");
@@ -292,6 +302,8 @@
     window.setTimeout(() => openButton.focus(), 80);
   }
 
+  resetScrollPosition();
+  window.addEventListener("pageshow", resetScrollPosition);
   applyPersonalGreeting();
   initCountdown();
   initSharing();
