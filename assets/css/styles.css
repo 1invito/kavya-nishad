@@ -500,13 +500,16 @@ a {
   height: 100%;
   object-fit: cover;
   object-position: center 30%;
+  filter: saturate(0.84) contrast(1.03) brightness(0.94);
 }
 
 .hero-shade {
   position: absolute;
   z-index: 1;
   inset: 0;
-  background: linear-gradient(to top, rgba(8, 12, 25, 0.52), transparent 48%);
+  background:
+    linear-gradient(to top, rgba(8, 12, 25, 0.56), transparent 48%),
+    linear-gradient(90deg, rgba(8, 12, 25, 0.14), transparent 32%, transparent 70%, rgba(8, 12, 25, 0.1));
 }
 
 .hero-media::after {
@@ -821,69 +824,65 @@ a {
   padding: 0 0.4rem 2rem;
 }
 
-.moment {
+.memory-collage {
   position: relative;
-  margin: 0;
-  overflow: hidden;
-  background: #d9d3ca;
-  border: 0.35rem solid rgba(255, 250, 243, 0.92);
+  width: min(calc(100% - 1rem), 42rem);
+  margin: 0 auto;
+  padding: 0.5rem;
+  background: linear-gradient(145deg, rgba(255, 250, 243, 0.98), rgba(226, 193, 149, 0.38));
+  border: 1px solid rgba(181, 125, 87, 0.24);
+  border-radius: 1.5rem;
   box-shadow:
-    0 1.5rem 3.2rem rgba(8, 12, 25, 0.15),
-    0 0 0 1px rgba(181, 125, 87, 0.18);
+    0 2rem 4.5rem rgba(8, 12, 25, 0.18),
+    0 0 0 0.45rem rgba(255, 250, 243, 0.5);
   isolation: isolate;
 }
 
-.moment::after {
+.memory-collage::before {
   content: "";
   position: absolute;
-  z-index: 1;
+  z-index: -1;
+  inset: -1.1rem 0.9rem 1.2rem -0.9rem;
+  border: 1px solid rgba(181, 125, 87, 0.26);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.memory-collage__frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--deep);
+  border-radius: 1.1rem;
+}
+
+.memory-collage__frame::after {
+  content: "";
+  position: absolute;
   inset: 0;
   pointer-events: none;
-  border: 1px solid rgba(255, 250, 243, 0.5);
-  box-shadow: inset 0 -4rem 5rem rgba(8, 12, 25, 0.12);
+  background:
+    linear-gradient(to bottom, rgba(11, 16, 32, 0.1), transparent 16%, transparent 80%, rgba(11, 16, 32, 0.2)),
+    radial-gradient(ellipse at center, transparent 62%, rgba(226, 193, 149, 0.12));
+  border: 1px solid rgba(255, 250, 243, 0.42);
+  border-radius: inherit;
+  box-shadow: inset 0 0 4rem rgba(8, 12, 25, 0.1);
 }
 
-.moment img {
+.memory-collage img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 7s cubic-bezier(0.16, 1, 0.3, 1);
+  height: auto;
+  filter: saturate(0.9) contrast(1.01) sepia(0.04);
 }
 
-.moment.is-visible img {
-  transform: scale(1.045);
-}
-
-.moment--one {
-  width: 94%;
-  aspect-ratio: 3 / 4;
-  justify-self: start;
-  border-radius: 9rem 9rem 1.4rem 1.4rem;
-  outline: 1px solid rgba(181, 125, 87, 0.28);
-  outline-offset: 0.45rem;
-}
-
-.moment--one img {
-  object-position: center 30%;
-}
-
-.moment--two,
-.moment--three {
-  width: 88%;
-  aspect-ratio: 4 / 5;
-}
-
-.moment--two {
-  justify-self: end;
-  margin-top: 2.4rem;
-  border-radius: 1.4rem 8rem 1.4rem 1.4rem;
-}
-
-.moment--three {
-  justify-self: start;
-  margin-top: 2.4rem;
-  margin-left: 5%;
-  border-radius: 1.4rem 1.4rem 8rem 1.4rem;
+.memory-collage figcaption {
+  padding: 0.95rem 0.8rem 0.55rem;
+  color: var(--teal-soft);
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  text-align: center;
 }
 
 .moments blockquote {
@@ -1307,7 +1306,7 @@ footer span {
 
   .moments {
     grid-template-columns: repeat(12, 1fr);
-    grid-template-rows: auto 7rem auto;
+    grid-template-rows: auto auto;
     gap: 1.4rem;
     padding-inline: 4vw;
   }
@@ -1317,32 +1316,18 @@ footer span {
     padding-bottom: 3rem;
   }
 
-  .moment--one {
-    width: auto;
-    grid-column: 1 / 6;
-    grid-row: 2 / 4;
-  }
-
-  .moment--two {
-    width: auto;
-    grid-column: 6 / 10;
+  .memory-collage {
+    width: min(100%, 46rem);
+    grid-column: 1 / 9;
     grid-row: 2 / 3;
-    margin-top: 0;
-  }
-
-  .moment--three {
-    width: auto;
-    grid-column: 10 / 13;
-    grid-row: 2 / 4;
-    margin-top: 0;
-    margin-left: 0;
+    justify-self: center;
   }
 
   .moments blockquote {
-    grid-column: 6 / 10;
-    grid-row: 3 / 4;
+    grid-column: 9 / 13;
+    grid-row: 2 / 3;
     align-self: center;
-    margin: 2rem 1rem;
+    margin: 2rem 1.5rem;
     font-size: clamp(2.2rem, 3.6vw, 4.2rem);
   }
 
